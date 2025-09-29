@@ -1,0 +1,77 @@
+
+{% extends 'main/base.html' %}
+
+{% load static %}
+
+{% block content %}
+
+    <!-- Subpage Header Start -->
+    <div class="subpage-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <!-- Sub page Header start -->
+                    <div class="subpage-header-box">
+                        <h1 class="text-anime-style-3">Career & News</h1>
+                        <ol class="breadcrumb wow fadeInUp">
+                            <li><a href="{% url 'home' %}">Home</a></li>
+                            <li>blog</li>
+                        </ol>
+                    </div>
+                    <!-- Sub page Header End -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Subpage Header End -->
+
+    <!-- Our Blog Section Start -->
+    <div class="recent-post our-blog">
+        <div class="container">
+            <div class="row">
+                {% for career in careers %}
+                <div class="col-lg-4 col-md-6">
+                    <!-- Post Item Start -->
+                    <div class="post-item wow fadeInUp" data-wow-delay="0.25s">
+                        <!-- Post Image Start -->
+                        <div style="width: 400px; height: 270px;" class="post-featured-image">
+                            <figure class="image-anime">
+                                <a href=""><img style="object-fit: cover; height: 100%; width: 100%;" src="{{career.imageURL}}" alt=""></a>
+                            </figure>
+                        </div>
+                        <!-- Post Image End -->
+
+                        <!-- Post Content Start -->
+                        <div class="post-item-body">
+                            <h2><a href="#">{{career.name_or_title}}</a></h2>
+                            <p>{{career.dec}}</p>
+                        </div>
+                        <!-- Post Content End -->
+
+                    </div>
+                    <!-- Post Item End -->
+                </div>
+                {% endfor %}
+
+
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <!-- Post Pagination Start -->
+                    <div class="post-pagination wow fadeInUp" data-wow-delay="0.75s">
+                        <ul class="pagination">
+                            <li><a href="#"><i class="fa-solid fa-arrow-left-long"></i></a></li>
+                            <li class="active"><a href="#">1</a></li>
+                            <li><a href="#">2</a></li>
+                            <li><a href="#">3</a></li>
+                            <li><a href="#"><i class="fa-solid fa-arrow-right-long"></i></a></li>
+                        </ul>
+                    </div>
+                    <!-- Post Pagination End -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Our Blog Section End -->
+{% endblock %}

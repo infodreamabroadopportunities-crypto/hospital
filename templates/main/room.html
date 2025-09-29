@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Room Reservation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #e0eafc, #cfdef3);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      background: #ffffff;
+      padding: 40px 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      max-width: 550px;
+      width: 100%;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #2c3e50;
+      font-size: 28px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      margin-top: 20px;
+      font-weight: 600;
+      color: #34495e;
+      font-size: 15px;
+    }
+
+    input,
+    select {
+      margin-top: 8px;
+      padding: 12px 15px;
+      font-size: 16px;
+      border: 1px solid #dce3ec;
+      border-radius: 8px;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #007bff;
+      box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+      outline: none;
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 14px;
+      font-size: 17px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      background: #0056b3;
+      transform: translateY(-2px);
+    }
+
+    .note {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+      color: #7f8c8d;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Room Reservation</h2>
+  <form action="{% url 'room_book' %}" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+  
+    <label for="image">Upload Image</label>
+    <input type="file" name="image" id="image" accept="image/*" required>
+  
+    <label for="staff_id">Enter Staff ID</label>
+    <input type="text" name="staff_id" id="staff_id" required>
+
+    <label for="staff_id">Enter Full Name</label>
+    <input type="text" name="full_name" id="name" required>
+  
+    <label for="email">Enter Email</label>
+    <input type="email" name="email" id="email" required>
+  
+    <label for="country">Country</label>
+    <input type="text" name="country" id="country" required>
+  
+    <label for="check_in">Check-in Date</label>
+    <input type="date" name="check_in" id="check_in" required>
+  
+    <label for="description">Description</label>
+    <textarea name="description" id="description" rows="4" placeholder="Enter a short note or reason for booking..." required></textarea>
+  
+    <button type="submit">Book Now</button>
+  
+    <p class="note">Please make sure all details are correct before submitting.</p>
+  </form>
+  
+</div>
+
+</body>
+</html>

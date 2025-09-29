@@ -1,0 +1,276 @@
+
+{% extends 'main/base.html' %}
+
+{% load static %}
+
+{% block content %}
+
+    <!-- Subpage Header Start -->
+    <div class="subpage-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <!-- Sub page Header start -->
+                    <div class="subpage-header-box">
+                        <h1 class="text-anime-style-3">Appointment Booking</h1>
+                        <ol class="breadcrumb wow fadeInUp">
+                            <li><a href="#">Home</a></li>
+                            <li>appointment booking</li>
+                        </ol>
+                    </div>
+
+                    <!-- Sub page Header End -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Subpage Header End -->
+
+    <!-- Appointment Booking Section Start -->
+    <div class="appointment-booking wow fadeInUp" data-wow-delay="0.25s">
+        <div class="container">
+            <div class="row no-gutters">
+                <div class="col-lg-8">
+                    <!-- Contact Form Start -->
+                    <div class="contact-form">
+                        <form action="{% url 'contact' %}" method="POST">
+                            {% csrf_token %}
+                            <div class="row">
+                                <div class="form-group col-md-6 mb-4">
+                                    {{form.name}}
+                                </div>
+
+                                <div class="form-group col-md-6 mb-4">
+                                    {{form.email}}
+                                </div>
+
+
+
+                                <div class="form-group col-md-6 mb-4">
+                                    {{form.message}}
+                                </div>
+
+                                <div class="col-lg-12">
+                                    <div class="contact-form-btn">
+                                        <button type="submit" class="btn-default">book now</button>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <!-- Contact Form End -->
+                </div>
+                <div class="col-lg-4">
+                    <!-- Quick Contacts Start -->
+                    <div class="quick-contacts">
+                        <!-- Quick Contacts Content Start -->
+                        <div class="quick-contacts-content">
+                            <h3>Quick Contacts</h3>
+                            <p>Have any questions or need to schedule an appointment? Reach out to us quickly!</p>
+                        </div>
+                        <!-- Quick Contacts Content End -->
+
+                        <!-- Quick Contacts Info Start -->
+                        <div class="quick-contact-info">
+                            <!-- Quick Contacts Box Start -->
+                            <div class="quick-contact-box">
+                                <div class="icon-box">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <p>Jl. Raya Kuta No.70, Kuta</p>
+                            </div>
+                            <!-- Quick Contacts Box End -->
+
+                            <!-- Quick Contacts Box Start -->
+                            <div class="quick-contact-box">
+                                <div class="icon-box">
+                                    <i class="fas fa-envelope-open-text"></i>
+                                </div>
+                                <p>healthcare@gmail.com</p>
+                            </div>
+                            <!-- Quick Contacts Box End -->
+
+                            <!-- Quick Contacts Box Start -->
+                            <div class="quick-contact-box">
+                                <div class="icon-box">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <p>808 707 6060</p>
+                            </div>
+                            <!-- Quick Contacts Box End -->
+
+                            <!-- Quick Contacts Box Start -->
+                            <div class="quick-contact-box">
+                                <div class="icon-box">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <p>8 AM - 5 PM , Monday - Saturday</p>
+                            </div>
+                            <!-- Quick Contacts Box End -->
+                        </div>
+                        <!-- Quick Contacts Info End -->
+                    </div>
+                    <!-- Quick Contacts End -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Appointment Booking Section End -->
+
+    <!-- Appointment Our Team Start -->
+    <div class="meet-our-team appointment-our-team">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-5 col-md-12">
+                    <div class="section-title">
+                        <h3 class="wow fadeInUp">our best doctor</h3>
+                        <h2 class="text-anime-style-3">Meet Our Doctors.</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-3 col-md-6">
+                    <!-- Team Member Item Start -->
+                    <div class="team-member-item wow fadeInUp">
+                        <!-- Team Image Start -->
+                        <div class="team-image">
+                            <figure class="image-anime">
+                                <img src="{% static 'images/team-1.jpg' %}" alt="">
+                            </figure>
+
+                            <!-- Team Social List Start -->
+                            <div class="team-social-list">
+                                <ul>
+                                    <li><a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a></li>
+                                    <li><a href="#" class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a></li>
+                                    <li><a href="#" class="social-icon"><i class="fa-brands fa-twitter"></i></a></li>
+                                    <li><a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a></li>
+                                </ul>
+                            </div>
+                            <!-- Team Social List End -->
+                        </div>
+                        <!-- Team Image End -->
+
+                        <!-- Team Body Start -->
+                        <div class="team-body">
+                            <div class="team-content">
+                                <h3>family physician</h3>
+                                <h2><a href="#">dr. elizabeth foster</a></h2>
+                                <p>Compassionate care for all ages.</p>
+                            </div>
+                        </div>
+                        <!-- Team Body End -->
+                    </div>
+                    <!-- Team Member Item End -->
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <!-- Team Member Item Start -->
+                    <div class="team-member-item wow fadeInUp" data-wow-delay="0.25s">
+                        <!-- Team Image Start -->
+                        <div class="team-image">
+                            <figure class="image-anime">
+                                <img src="{% static 'images/team-2.jpg' %}" alt="">
+                            </figure>
+
+                            <!-- Team Social List Start -->
+                            <div class="team-social-list">
+                                <ul>
+                                    <li><a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a></li>
+                                    <li><a href="#" class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a></li>
+                                    <li><a href="#" class="social-icon"><i class="fa-brands fa-twitter"></i></a></li>
+                                    <li><a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a></li>
+                                </ul>
+                            </div>
+                            <!-- Team Social List End -->
+                        </div>
+                        <!-- Team Image End -->
+
+                        <!-- Team Body Start -->
+                        <div class="team-body">
+                            <div class="team-content">
+                                <h3>surgeon</h3>
+                                <h2><a href="#">dr. david lee</a></h2>
+                                <p>Skillful hands, transforming lives.</p>
+                            </div>
+                        </div>
+                        <!-- Team Body End -->
+                    </div>
+                    <!-- Team Member Item End -->
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <!-- Team Member Item Start -->
+                    <div class="team-member-item wow fadeInUp" data-wow-delay="0.5s">
+                        <!-- Team Image Start -->
+                        <div class="team-image">
+                            <figure class="image-anime">
+                                <img src="{% static 'images/team-3.jpg' %}" alt="">
+                            </figure>
+
+                            <!-- Team Social List Start -->
+                            <div class="team-social-list">
+                                <ul>
+                                    <li><a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a></li>
+                                    <li><a href="#" class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a></li>
+                                    <li><a href="#" class="social-icon"><i class="fa-brands fa-twitter"></i></a></li>
+                                    <li><a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a></li>
+                                </ul>
+                            </div>
+                            <!-- Team Social List End -->
+                        </div>
+                        <!-- Team Image End -->
+
+                        <!-- Team Body Start -->
+                        <div class="team-body">
+                            <div class="team-content">
+                                <h3>cardiologist</h3>
+                                <h2><a href="#">dr. ava white</a></h2>
+                                <p>Mental wellness and guiding.</p>
+                            </div>
+                        </div>
+                        <!-- Team Body End -->
+                    </div>
+                    <!-- Team Member Item End -->
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <!-- Team Member Item Start -->
+                    <div class="team-member-item wow fadeInUp" data-wow-delay="0.75s">
+                        <!-- Team Image Start -->
+                        <div class="team-image">
+                            <figure class="image-anime">
+                                <img src="{% static 'images/team-4.jpg' %}" alt="">
+                            </figure>
+
+                            <!-- Team Social List Start -->
+                            <div class="team-social-list">
+                                <ul>
+                                    <li><a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a></li>
+                                    <li><a href="#" class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a></li>
+                                    <li><a href="#" class="social-icon"><i class="fa-brands fa-twitter"></i></a></li>
+                                    <li><a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a></li>
+                                </ul>
+                            </div>
+                            <!-- Team Social List End -->
+                        </div>
+                        <!-- Team Image End -->
+
+                        <!-- Team Body Start -->
+                        <div class="team-body">
+                            <div class="team-content">
+                                <h3>dermatologist</h3>
+                                <h2><a href="#">Dr. Daniel Brown</a></h2>
+                                <p>Focuses on skin, hair disorders.</p>
+                            </div>
+                        </div>
+                        <!-- Team Body End -->
+                    </div>
+                    <!-- Team Member Item End -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Appointment Our Team Start -->
+{% endblock %}
